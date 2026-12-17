@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SmartScan OCR</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>SmartScan OCR</h1>
+
+        <p class="subtitle">
+            Extract text from images, scanned documents and PDFs using AI-powered OCR
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-section">
+
+                <div class="upload-card">
+
+                    <h3>Upload Document</h3>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept=".png,.jpg,.jpeg,.pdf"
+                        required
+                    >
+
+                    <p>Select a file to process</p>
+
+                </div>
+
+                <div class="options-card">
+
+                    <div class="ocr-toggle">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="ocr_type"
+                                value="printed"
+                                checked>
+                            Printed Text
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="ocr_type"
+                                value="handwritten">
+                            Handwritten Text
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="extract-btn">
+                        Extract Text
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <p class="formats">
+            Supported: PNG • JPG • JPEG • PDF
+        </p>
+
+        <!-- OCR RESULT -->
+
+        <div class="result-box">
+
+            <h2>Extracted Text</h2>
+
+            <textarea readonly>{% if text %}{{ text }}{% else %}Upload a document and click Extract Text{% endif %}</textarea>
+
+            {% if text %}
+
+            <div class="stats">
+
+                <span>
+                    <strong>Words:</strong>
+                    {{ word_count }}
+                </span>
+
+                <span>
+                    <strong>Characters:</strong>
+                    {{ char_count }}
+                </span>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button
+                    type="button"
+                    onclick="copyText()">
+                    📋 Copy Text
+                </button>
+
+                <a href="/download">
+                    <button type="button">
+                        ⬇ Download Text
+                    </button>
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- AI SUMMARY -->
+
+        {% if summary %}
+
+        <div class="result-box">
+
+            <h2>AI Summary</h2>
+
+            <textarea readonly>{{ summary }}</textarea>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script>
+
+        function copyText() {
+
+            const textarea =
+                document.querySelector("textarea");
+
+            navigator.clipboard.writeText(
+                textarea.value
+            );
+
+            alert(
+                "Text copied to clipboard!"
+            );
+        }
+
+    </script>
+
+</body>
+
+</html>
